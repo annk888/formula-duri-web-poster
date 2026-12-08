@@ -68,7 +68,9 @@ body { margin: 0; color: var(--cream); font-family: "Coolvetica", Arial, sans-se
 }
 .explode-track svg { display: block; width: 57%; height: auto; flex-shrink: 0; margin-bottom: 15%; }
 @keyframes vertical-marquee { to { transform: translateY(-25%); } }
-.hat { grid-area: hat; aspect-ratio: 1556 / 944; background: var(--violet); }
+/* The pompon intentionally crosses onto the black wave panel above. */
+.hat { grid-area: hat; aspect-ratio: 1556 / 944; background: var(--violet); overflow: visible; z-index: 2; }
+.hat > svg { overflow: visible; }
 .finale { grid-area: finale; aspect-ratio: 1556 / 876; background: var(--black); }
 .ticket { grid-area: ticket; background: var(--lime); }
 .credits { height: clamp(76px, 13.56vw, 230px); background: var(--pink); color: var(--black); }
@@ -82,7 +84,7 @@ body { margin: 0; color: var(--cream); font-family: "Coolvetica", Arial, sans-se
 @keyframes front-pass { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 @keyframes back-pass { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
 .orbit-spin { animation: full-turn 8s linear infinite; }
-.logo-colour path { animation: formula-colour 9s ease-in-out infinite; }
+.logo-colour path { animation: formula-colour 9s steps(1, end) infinite; }
 @keyframes formula-colour {
   0%, 100% { fill: var(--lime); }
   33.333% { fill: var(--pink); }
@@ -99,7 +101,7 @@ body { margin: 0; color: var(--cream); font-family: "Coolvetica", Arial, sans-se
 @keyframes ray-highlight { 0%, 33.333%, 100% { opacity: 0; } 16.667% { opacity: 1; } }
 .claw-lift { animation: lift 3.8s ease-in-out infinite; }
 @keyframes lift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(250px); } }
-.reaction-colour path { animation: reaction-colour 6s ease-in-out infinite; }
+.reaction-colour path { animation: reaction-colour 6s steps(1, end) infinite; }
 @keyframes reaction-colour {
   0%, 100% { fill: var(--pink); }
   33.333% { fill: var(--lime); }
@@ -125,10 +127,9 @@ body { margin: 0; color: var(--cream); font-family: "Coolvetica", Arial, sans-se
 .hat-hop { animation: hat-hop 3.2s ease-in-out infinite; }
 @keyframes hat-hop {
   0%, 100% { transform: translateY(0) rotate(0); }
-  16% { transform: translateY(12px) rotate(4deg); }
-  38% { transform: translate(16px, -86px) rotate(-10deg); }
-  60% { transform: translate(10px, -48px) rotate(-2deg); }
-  78% { transform: translateY(8px) rotate(4deg); }
+  16% { transform: translateY(6px) rotate(1.2deg); }
+  42% { transform: translate(6px, -10px) rotate(-1.6deg); }
+  70% { transform: translateY(-5px) rotate(.8deg); }
 }
 .final-flask-shake { animation: almost-exploding 3s ease-in-out infinite; }
 @keyframes almost-exploding {
@@ -151,9 +152,9 @@ body { margin: 0; color: var(--cream); font-family: "Coolvetica", Arial, sans-se
   .music { aspect-ratio: 384 / 350; }
   .reaction-title { aspect-ratio: 384 / 170; }
   .flask-card { aspect-ratio: 256 / 270; }
-  .waves { aspect-ratio: 768 / 115; }
+  .waves { aspect-ratio: 768 / 142; }
   .celebration { grid-template-columns: 7.3% 58.6% 34.1%; }
-  .hat { aspect-ratio: 450 / 460; }
+  .hat { aspect-ratio: 1556 / 944; }
   .finale { aspect-ratio: 450 / 310; }
   .credits { height: 110px; }
 }
@@ -168,13 +169,13 @@ body { margin: 0; color: var(--cream); font-family: "Coolvetica", Arial, sans-se
   .reaction-title { aspect-ratio: 390 / 110; }
   .room { aspect-ratio: 390 / 510; }
   .flask-card { aspect-ratio: 390 / 330; }
-  .waves { aspect-ratio: 390 / 100; }
+  .waves { aspect-ratio: 390 / 132; }
   .celebration { display: flex; flex-direction: column; }
-  .explode { height: 76px; }
+  .explode { height: 76px; order: 2; }
   .explode-window { width: 76px; height: 100vw; transform-origin: top left; transform: translateY(76px) rotate(-90deg); }
-  .hat { aspect-ratio: 390 / 460; }
-  .finale { aspect-ratio: 390 / 250; }
-  .ticket { aspect-ratio: 390 / 560; }
+  .hat { aspect-ratio: 1556 / 944; order: 0; }
+  .finale { aspect-ratio: 390 / 250; order: 1; }
+  .ticket { aspect-ratio: 390 / 560; order: 3; }
   .credits { height: 100px; }
 }
 @media (prefers-reduced-motion: reduce) {
