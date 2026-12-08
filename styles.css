@@ -27,7 +27,7 @@ body { margin: 0; color: var(--cream); font-family: "Coolvetica", Arial, sans-se
 .scene { position: relative; overflow: hidden; min-width: 0; }
 .scene > svg { display: block; width: 100%; height: 100%; }
 .hero { aspect-ratio: 2771 / 1335; background: var(--black); }
-.ticker { height: clamp(76px, 16.8vw, 260px); background: var(--lime); }
+.ticker { height: clamp(64px, 8.5vw, 142px); background: var(--lime); }
 .marquee-track {
   display: flex;
   width: max-content;
@@ -76,7 +76,7 @@ body { margin: 0; color: var(--cream); font-family: "Coolvetica", Arial, sans-se
 .hat > svg { overflow: visible; }
 .finale { grid-area: finale; aspect-ratio: 1556 / 876; background: var(--black); }
 .ticket { grid-area: ticket; background: var(--lime); }
-.credits { height: clamp(76px, 13.56vw, 230px); background: var(--pink); color: var(--black); }
+.credits { height: clamp(64px, 7.2vw, 120px); background: var(--pink); color: var(--black); }
 .credits .marquee-track { animation-duration: 22s; }
 
 /* Transform wrappers keep the source artwork separate from its motion. */
@@ -149,7 +149,7 @@ body { margin: 0; color: var(--cream); font-family: "Coolvetica", Arial, sans-se
 
 @media (min-width: 601px) and (max-width: 1024px) {
   .hero { aspect-ratio: 768 / 400; }
-  .ticker { height: 110px; }
+  .ticker { height: 76px; }
   .ribbon { aspect-ratio: 384 / 265; }
   .lights { aspect-ratio: 384 / 245; }
   .music { aspect-ratio: 384 / 350; }
@@ -159,11 +159,11 @@ body { margin: 0; color: var(--cream); font-family: "Coolvetica", Arial, sans-se
   .celebration { grid-template-columns: 7.3% 58.6% 34.1%; }
   .hat { aspect-ratio: 1556 / 944; }
   .finale { aspect-ratio: 450 / 310; }
-  .credits { height: 110px; }
+  .credits { height: 76px; }
 }
 @media (max-width: 600px) {
   .hero { aspect-ratio: 390 / 270; }
-  .ticker { height: 88px; }
+  .ticker { height: 64px; }
   .ingredients, .lab-room, .flask-states { display: flex; flex-direction: column; }
   .ribbon { aspect-ratio: 390 / 270; }
   .lights { aspect-ratio: 390 / 250; }
@@ -179,7 +179,7 @@ body { margin: 0; color: var(--cream); font-family: "Coolvetica", Arial, sans-se
   .hat { aspect-ratio: 1556 / 944; order: 0; }
   .finale { aspect-ratio: 390 / 250; order: 1; }
   .ticket { aspect-ratio: 390 / 560; order: 3; }
-  .credits { height: 100px; }
+  .credits { height: 64px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; }
