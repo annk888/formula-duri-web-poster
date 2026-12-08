@@ -49,8 +49,11 @@ body { margin: 0; color: var(--cream); font-family: "Coolvetica", Arial, sans-se
 .flask-card-0 { background: var(--lime); }
 .flask-card-1 { background: var(--pink); }
 .flask-card-2 { background: var(--violet); }
-.waves { aspect-ratio: 2771 / 465; background: var(--black); }
+.waves { aspect-ratio: 2771 / 465; background: var(--black); z-index: 0; }
 .celebration {
+  position: relative;
+  z-index: 1;
+  overflow: visible;
   display: grid;
   grid-template-columns: 10.9% 56.15% 32.95%;
   grid-template-areas: "explode hat ticket" "explode finale ticket";
@@ -103,8 +106,8 @@ body { margin: 0; color: var(--cream); font-family: "Coolvetica", Arial, sans-se
 @keyframes lift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(250px); } }
 .reaction-colour path { animation: reaction-colour 6s steps(1, end) infinite; }
 @keyframes reaction-colour {
-  0%, 100% { fill: var(--pink); }
-  33.333% { fill: var(--lime); }
+  0%, 100% { fill: var(--lime); }
+  33.333% { fill: var(--pink); }
   66.667% { fill: var(--violet); }
 }
 .room-star { animation: full-turn 9s linear infinite; }
